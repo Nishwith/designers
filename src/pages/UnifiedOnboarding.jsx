@@ -209,12 +209,12 @@ const UnifiedOnboarding = () => {
               
               {/* Firm Name - Full Width */}
               <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-gray-500 mb-2">
+                <label htmlFor="field-firm-designer-name" className="block text-sm font-medium text-gray-500 mb-2">
                   Firm / Designer Name
                 </label>
                 <div className="relative">
                   <Building2 className="absolute left-3.5 top-3.5 text-gray-500" size={18} />
-                  <input
+                  <input id="field-firm-designer-name"
                     type="text"
                     name="orgName"
                     value={formData.orgName}
@@ -228,12 +228,12 @@ const UnifiedOnboarding = () => {
 
               {/* City */}
               <div>
-                <label className="block text-sm font-medium text-gray-500 mb-2">
+                <label htmlFor="field-city" className="block text-sm font-medium text-gray-500 mb-2">
                   City
                 </label>
                 <div className="relative">
                   <MapPin className="absolute left-3.5 top-3.5 text-gray-500" size={18} />
-                  <select
+                  <select id="field-city"
                     name="city"
                     value={formData.city}
                     onChange={handleChange}
@@ -253,12 +253,12 @@ const UnifiedOnboarding = () => {
               {/* Conditional City */}
               {formData.city === "Others" && (
                 <div className="animate-in fade-in slide-in-from-top-2">
-                  <label className="block text-sm font-medium text-gray-500 mb-2">
+                  <label htmlFor="field-specify-city" className="block text-sm font-medium text-gray-500 mb-2">
                     Specify City
                   </label>
                   <div className="relative">
                     <MapPin className="absolute left-3.5 top-3.5 text-brand-accent" size={18} />
-                    <input
+                    <input id="field-specify-city"
                       type="text"
                       required
                       placeholder="Type your city..."
@@ -272,12 +272,12 @@ const UnifiedOnboarding = () => {
 
               {/* Phone */}
               <div>
-                <label className="block text-sm font-medium text-gray-500 mb-2">
+                <label htmlFor="field-business-phone" className="block text-sm font-medium text-gray-500 mb-2">
                   Business Phone
                 </label>
                 <div className="relative">
                   <Phone className="absolute left-3.5 top-3.5 text-gray-500" size={18} />
-                  <input
+                  <input id="field-business-phone"
                     type="tel"
                     name="phone"
                     value={formData.phone}
@@ -291,12 +291,12 @@ const UnifiedOnboarding = () => {
 
               {/* Specialization */}
               <div className={formData.city === "Others" ? "md:col-span-2" : ""}>
-                <label className="block text-sm font-medium text-gray-500 mb-2">
+                <label htmlFor="field-specialization" className="block text-sm font-medium text-gray-500 mb-2">
                   Specialization
                 </label>
                 <div className="relative">
                   <Briefcase className="absolute left-3.5 top-3.5 text-gray-500" size={18} />
-                  <select
+                  <select id="field-specialization"
                     name="designerType"
                     value={formData.designerType}
                     onChange={handleChange}
@@ -337,7 +337,7 @@ const UnifiedOnboarding = () => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full min-h-[48px] h-12 bg-brand-accent hover:bg-orange-600 text-white font-bold rounded-xl shadow-lg shadow-brand-accent/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed hover:-translate-y-0.5"
+                className="w-full min-h-[48px] h-12 bg-brand-accent hover:bg-orange-600 text-gray-900 font-bold rounded-xl shadow-lg shadow-brand-accent/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed hover:-translate-y-0.5"
               >
                 {submitting ? (
                   <Loader2 className="animate-spin h-5 w-5" />

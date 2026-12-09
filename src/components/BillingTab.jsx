@@ -100,11 +100,11 @@ const BillingTab = ({ designer, onRequestRenewal, onRequestFeature, onCheckout, 
       </div>
 
       {/* Grid of Top Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         {/* Section A: Current License Card */}
         <div className="bg-white border border-gray-200 rounded-3xl p-6 md:p-8 shadow-sm flex flex-col justify-between space-y-6">
           <div>
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex flex-wrap gap-2 items-center justify-between mb-4">
               <span className="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
                 <ShieldCheck size={14} className="text-brand-accent" /> Current Subscription
               </span>
@@ -166,7 +166,7 @@ const BillingTab = ({ designer, onRequestRenewal, onRequestFeature, onCheckout, 
         {/* Section B: Merit-Based Featured Badge Card */}
         <div className="bg-white border border-gray-200 rounded-3xl p-6 md:p-8 shadow-sm flex flex-col justify-between space-y-6">
           <div>
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex flex-wrap gap-2 items-center justify-between mb-4">
               <span className="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
                 <Award size={14} className="text-amber-500 fill-amber-500" /> Merit Badge
               </span>
@@ -208,7 +208,7 @@ const BillingTab = ({ designer, onRequestRenewal, onRequestFeature, onCheckout, 
             <div className="mt-6 flex flex-col sm:flex-row gap-4 items-center">
               <button 
                 onClick={handleShare}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 bg-brand-accent hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-xl transition-all active:scale-95 shadow-lg shadow-orange-500/30 cursor-pointer"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 bg-brand-accent hover:bg-orange-600 text-gray-900 font-bold py-3 px-6 rounded-xl transition-all active:scale-95 shadow-lg shadow-orange-500/30 cursor-pointer"
               >
                 <Share2 size={18} />
                 Share Review Link
@@ -224,7 +224,7 @@ const BillingTab = ({ designer, onRequestRenewal, onRequestFeature, onCheckout, 
                 ? "bg-emerald-600 text-white cursor-default"
                 : isEvaluationRequested
                 ? "bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed"
-                : "bg-brand-accent hover:bg-orange-600 text-white active:scale-95"
+                : "bg-brand-accent hover:bg-orange-600 text-gray-900 active:scale-95"
             }`}
           >
             <Award size={16} />

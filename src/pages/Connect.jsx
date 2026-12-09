@@ -73,7 +73,7 @@ const Connect = () => {
             </p>
             <Link
               to="/designers"
-              className="inline-block bg-brand-accent text-white px-6 py-3 rounded-xl font-bold hover:bg-orange-600 transition-colors"
+              className="inline-block bg-brand-accent text-gray-900 px-6 py-3 rounded-xl font-bold hover:bg-orange-600 transition-colors"
             >
               Find Designers
             </Link>

@@ -43,7 +43,12 @@ const Navbar = () => {
       : { text: "Are you a designer? Join us", path: "/onboarding", icon: null };
 
   return (
-    <nav className="bg-white/95 backdrop-blur-lg border-b border-gray-200 fixed w-full z-50 top-0 shadow-sm transition-all">
+    <nav onKeyDown={(event) => {
+      if (event.key === "Escape" && isOpen) {
+        setIsOpen(false);
+        event.currentTarget.querySelector("[aria-expanded]")?.focus();
+      }
+    }} aria-label="Primary navigation" className="bg-white/95 backdrop-blur-lg border-b border-gray-200 fixed w-full z-50 top-0 shadow-sm transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           <Link to="/" className="flex items-center gap-3 group">
@@ -51,7 +56,7 @@ const Navbar = () => {
             <span className="text-xl font-bold text-gray-900 tracking-tight hidden sm:block">Vishwakarmans Designers</span>
           </Link>
 
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-8">
             <Link
               to="/aboutcontact#contact"
               className="text-gray-600 hover:text-brand-accent font-semibold transition-colors"
@@ -107,7 +112,7 @@ const Navbar = () => {
                 </Link>
                 <Link
                   to="/register"
-                  className="bg-brand-accent text-white px-5 py-2 rounded-xl font-bold hover:bg-orange-600 shadow-lg shadow-orange-500/20 transition-all active:scale-95"
+                  className="bg-brand-accent text-gray-900 px-5 py-2 rounded-xl font-bold hover:bg-orange-600 shadow-lg shadow-orange-500/20 transition-all active:scale-95"
                 >
                   Sign Up
                 </Link>
@@ -115,11 +120,13 @@ const Navbar = () => {
             )}
           </div>
 
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <button
+              aria-expanded={isOpen}
+              aria-controls={isOpen ? "site-menu" : undefined}
               onClick={() => setIsOpen(!isOpen)}
               aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="text-gray-900 p-2 focus:outline-none"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center text-gray-900 p-2"
             >
               {isOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
@@ -128,7 +135,7 @@ const Navbar = () => {
       </div>
 
       {isOpen && (
-        <div className="md:hidden bg-white border-t border-gray-200 p-4 space-y-4 animate-fade-in shadow-xl">
+        <div id="site-menu" className="lg:hidden max-h-[calc(100dvh-4rem)] md:max-h-[calc(100dvh-5rem)] overflow-y-auto bg-white border-t border-gray-200 p-4 space-y-4 animate-fade-in shadow-xl">
           <Link
             to="/aboutcontact#contact"
             onClick={() => setIsOpen(false)}
@@ -183,7 +190,7 @@ const Navbar = () => {
                 <Link
                   to="/register"
                   onClick={() => setIsOpen(false)}
-                  className="block text-center bg-brand-accent text-white font-bold px-4 py-2.5 rounded-xl hover:bg-orange-600 transition-all shadow-md"
+                  className="block text-center bg-brand-accent text-gray-900 font-bold px-4 py-2.5 rounded-xl hover:bg-orange-600 transition-all shadow-md"
                 >
                   Sign Up
                 </Link>

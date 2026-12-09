@@ -32,7 +32,7 @@ const DesignerDashboard = React.lazy(() => import("./pages/DesignerDashboard"));
 const DesignerProfileCompletion = React.lazy(() => import("./pages/DesignerProfileCompletion"));
 
 const PageLoader = () => (
-  <div className="min-h-[60vh] flex flex-col items-center justify-center">
+  <div role="status" aria-label="Loading page" className="min-h-[60vh] flex flex-col items-center justify-center">
     <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-brand-accent"></div>
   </div>
 );
@@ -88,8 +88,9 @@ function App() {
           success: { iconTheme: { primary: "#ff7f00", secondary: "#fff" } },
         }}
       />
+      <a className="skip-link" href="#page-content">Skip to content</a>
       <Navbar />
-      <div className="pt-16 md:pt-20">
+      <div id="page-content" tabIndex={-1} className="min-h-svh pt-16 md:pt-20">
         <OnboardingGuard>
           <Routes>
             {/* Guest / Public Landing Routes */}

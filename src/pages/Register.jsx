@@ -57,9 +57,9 @@ const Register = () => {
         keywords="join Vishwakarmans, interior designer jobs, list design business, interior design lead generation, Vishwakarmans partner"
         title="Become a Designer | Vishwakarmans Partner Network"
       />
-      <div className="flex-1 flex items-center justify-center p-4 sm:p-6 overflow-hidden h-[calc(100vh-4rem)] md:h-[calc(100vh-5rem)]">
+      <div className="flex-1 flex items-center justify-center p-4 sm:p-6 min-h-[calc(100svh-4rem)] md:min-h-[calc(100svh-5rem)]">
         {/* White form card with inner scroll fallback */}
-        <div className="w-full max-w-md bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-gray-100 p-6 sm:p-8 space-y-3 sm:space-y-4 max-h-full overflow-y-auto animate-slide-up">
+        <div className="w-full max-w-md bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-gray-100 p-6 sm:p-8 space-y-3 sm:space-y-4 animate-slide-up">
           <div className="flex justify-center mb-2">
             <img src="/logo.png" alt="Vishwakarmans Logo" className="h-10 sm:h-12 w-auto object-contain" />
           </div>
@@ -76,7 +76,7 @@ const Register = () => {
             <GoogleSignInButton label="Sign up with Google" />
             <div className="relative flex py-1 items-center">
               <div className="flex-grow border-t border-gray-100"></div>
-              <span className="flex-shrink mx-4 text-gray-400 text-xs font-bold uppercase tracking-wider">or register with email</span>
+              <span className="flex-shrink mx-4 text-gray-500 text-xs font-bold uppercase tracking-wider">or register with email</span>
               <div className="flex-grow border-t border-gray-100"></div>
             </div>
           </div>
@@ -85,10 +85,10 @@ const Register = () => {
             <div className="space-y-3">
               {/* Full Name */}
               <div className="group relative border-b border-gray-100 focus-within:border-brand-accent transition-all duration-500 py-1.5">
-                <label className="text-xs font-bold text-gray-400 tracking-widest uppercase block mb-1">Full Name</label>
+                <label htmlFor="fullName" className="text-xs font-bold text-gray-500 tracking-widest uppercase block mb-1">Full Name</label>
                 <div className="flex items-center">
                   <User className="h-5 w-5 text-gray-300 group-focus-within:text-brand-accent transition-colors duration-500 mr-3" />
-                  <input type="text" name="fullName" value={formData.fullName} onChange={handleChange}
+                  <input type="text" id="fullName" name="fullName" autoComplete="name" value={formData.fullName} onChange={handleChange}
                     className="block w-full py-1.5 bg-transparent text-gray-900 placeholder-gray-300 text-base font-sans border-none outline-none focus:ring-0"
                     placeholder="John Doe" required />
                 </div>
@@ -96,10 +96,10 @@ const Register = () => {
 
               {/* Email */}
               <div className="group relative border-b border-gray-100 focus-within:border-brand-accent transition-all duration-500 py-1.5">
-                <label className="text-xs font-bold text-gray-400 tracking-widest uppercase block mb-1">Email Address</label>
+                <label htmlFor="email" className="text-xs font-bold text-gray-500 tracking-widest uppercase block mb-1">Email Address</label>
                 <div className="flex items-center">
                   <Mail className="h-5 w-5 text-gray-300 group-focus-within:text-brand-accent transition-colors duration-500 mr-3" />
-                  <input type="email" name="email" value={formData.email} onChange={handleChange}
+                  <input type="email" id="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange}
                     className="block w-full py-1.5 bg-transparent text-gray-900 placeholder-gray-300 text-base font-sans border-none outline-none focus:ring-0"
                     placeholder="name@example.com" required />
                 </div>
@@ -107,14 +107,14 @@ const Register = () => {
 
               {/* Password */}
               <div className="group relative border-b border-gray-100 focus-within:border-brand-accent transition-all duration-500 py-1.5">
-                <label className="text-xs font-bold text-gray-400 tracking-widest uppercase block mb-1">Password</label>
+                <label htmlFor="password" className="text-xs font-bold text-gray-500 tracking-widest uppercase block mb-1">Password</label>
                 <div className="flex items-center">
                   <Lock className="h-5 w-5 text-gray-300 group-focus-within:text-brand-accent transition-colors duration-500 mr-3" />
-                  <input type={showPassword ? "text" : "password"} name="password" value={formData.password} onChange={handleChange}
+                  <input type={showPassword ? "text" : "password"} id="password" name="password" autoComplete="new-password" value={formData.password} onChange={handleChange}
                     className="block w-full py-1.5 bg-transparent text-gray-900 placeholder-gray-300 text-base font-sans border-none outline-none focus:ring-0"
                     placeholder="••••••••" required />
-                  <button type="button" onClick={() => setShowPassword(!showPassword)}
-                    className="text-gray-400 hover:text-gray-900 transition-colors ml-2 cursor-pointer">
+                  <button type="button" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword(!showPassword)}
+                    className="inline-grid min-h-8 min-w-8 place-items-center text-gray-500 hover:text-gray-900 transition-colors ml-2 cursor-pointer">
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
@@ -130,7 +130,7 @@ const Register = () => {
 
             <div className="text-center text-xs sm:text-sm text-gray-500">
               Already have an account?{" "}
-              <Link to="/login" className="text-brand-accent font-bold hover:underline transition-colors">
+              <Link to="/login" className="text-orange-700 font-bold hover:underline transition-colors">
                 Log in
               </Link>
             </div>

@@ -28,7 +28,7 @@ class ErrorBoundary extends React.Component {
               <AlertTriangle size={32} />
             </div>
             <div>
-              <h1 className="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">
+              <h1 role="alert" className="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">
                 Oops! Something went wrong.
               </h1>
               <p className="text-gray-500 text-sm mt-2 leading-relaxed">
@@ -39,7 +39,7 @@ class ErrorBoundary extends React.Component {
               <button
                 type="button"
                 onClick={this.handleReload}
-                className="w-full sm:w-auto px-8 py-3.5 bg-brand-accent hover:bg-orange-600 text-white font-bold rounded-xl shadow-lg transition-all active:scale-95 inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-8 py-3.5 bg-brand-accent hover:bg-orange-600 text-gray-900 font-bold rounded-xl shadow-lg transition-all active:scale-95 inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <RefreshCw size={16} />
                 <span>Reload Page</span>

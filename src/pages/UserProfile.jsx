@@ -233,7 +233,7 @@ const UserProfile = () => {
 
             {/* Name Input */}
             <div>
-              <label className="text-xs font-bold text-gray-500 uppercase mb-2 block">
+              <label htmlFor="field-full-name" className="text-xs font-bold text-gray-500 uppercase mb-2 block">
                 Full Name
               </label>
               <div className="relative group">
@@ -241,7 +241,7 @@ const UserProfile = () => {
                   size={18}
                   className="absolute left-3.5 top-3.5 text-gray-500 group-focus-within:text-brand-accent transition-colors"
                 />
-                <input
+                <input id="field-full-name"
                   type="text"
                   className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 pl-11 pr-4 text-gray-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none transition-all placeholder-gray-600"
                   value={formData.fullName}
@@ -255,7 +255,7 @@ const UserProfile = () => {
 
             {/* Phone Input */}
             <div>
-              <label className="text-xs font-bold text-gray-500 uppercase mb-2 block">
+              <label htmlFor="field-phone-number" className="text-xs font-bold text-gray-500 uppercase mb-2 block">
                 Phone Number
               </label>
               <div className="relative group">
@@ -263,7 +263,7 @@ const UserProfile = () => {
                   size={18}
                   className="absolute left-3.5 top-3.5 text-gray-500 group-focus-within:text-brand-accent transition-colors"
                 />
-                <input
+                <input id="field-phone-number"
                   type="tel"
                   className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 pl-11 pr-4 text-gray-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none transition-all placeholder-gray-600"
                   value={formData.phone}
@@ -277,11 +277,11 @@ const UserProfile = () => {
 
             {/* City Dropdown */}
             <div>
-              <label className="text-xs font-bold text-gray-500 uppercase mb-2 block">
+              <label htmlFor="field-city" className="text-xs font-bold text-gray-500 uppercase mb-2 block">
                 City
               </label>
               <div className="relative group">
-                <select
+                <select id="field-city"
                   className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 text-gray-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none transition-all appearance-none cursor-pointer"
                   value={formData.city}
                   onChange={(e) =>
@@ -301,10 +301,10 @@ const UserProfile = () => {
             {/* Custom City Field */}
             {formData.city === "Other" && (
               <div>
-                <label className="text-xs font-bold text-gray-500 uppercase mb-2 block">
+                <label htmlFor="field-custom-city-name" className="text-xs font-bold text-gray-500 uppercase mb-2 block">
                   Custom City Name
                 </label>
-                <input
+                <input id="field-custom-city-name"
                   type="text"
                   className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 text-gray-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none transition-all placeholder-gray-600"
                   value={formData.customCity}
@@ -358,7 +358,7 @@ const UserProfile = () => {
             <div className="pt-4">
               <button
                 disabled={saving}
-                className="w-full bg-brand-accent hover:bg-orange-600 text-white font-bold py-4 rounded-xl shadow-lg shadow-orange-500/20 transition-all active:scale-95 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-brand-accent hover:bg-orange-600 text-gray-900 font-bold py-4 rounded-xl shadow-lg shadow-orange-500/20 transition-all active:scale-95 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {saving ? (
                   <Loader2 className="animate-spin" size={20} />

@@ -4,9 +4,9 @@ import { Home, ArrowLeft } from "lucide-react";
 
 const NotFound = () => {
   return (
-    <div className="h-[calc(100vh-4rem)] md:h-[calc(100vh-5rem)] w-full flex flex-col md:flex-row bg-white overflow-hidden">
+    <div className="min-h-[calc(100svh-4rem)] md:min-h-[calc(100svh-5rem)] w-full flex flex-col md:flex-row bg-white overflow-hidden">
       {/* Left side: Premium dark panel */}
-      <div className="hidden md:flex md:w-1/2 h-full bg-slate-950 relative items-center justify-center p-16">
+      <div className="hidden md:flex md:w-1/2 self-stretch bg-slate-950 relative items-center justify-center p-16">
         <div className="absolute inset-0 bg-gradient-to-br from-brand-accent/10 to-slate-950/95"></div>
         <div className="relative z-10 text-center space-y-6">
           <h1 className="text-[12rem] font-black text-white/5 leading-none tracking-tighter select-none">
@@ -21,7 +21,7 @@ const NotFound = () => {
       </div>
 
       {/* Right side: Content */}
-      <div className="w-full md:w-1/2 h-full overflow-y-auto flex items-center justify-center p-8 md:p-20 lg:p-28 bg-white scrollbar-hide">
+      <div className="w-full md:w-1/2 self-stretch overflow-y-auto flex items-center justify-center p-6 sm:p-8 md:p-12 lg:p-28 bg-white scrollbar-hide">
         <div className="w-full max-w-lg space-y-8 animate-slide-up">
           <div className="md:hidden text-center mb-4">
             <span className="text-7xl font-black text-gray-900 tracking-tighter">

@@ -54,13 +54,13 @@ const UpdatePassword = () => {
 
         <form onSubmit={handleUpdate} className="space-y-6">
           <div>
-            <label className="block text-xs font-bold text-gray-500 uppercase mb-2">
+            <label htmlFor="new-password" className="block text-xs font-bold text-gray-500 uppercase mb-2">
               New Password
             </label>
             <div className="relative">
               <Lock className="absolute left-3 top-3 text-gray-500" size={18} />
               <input
-                type="password"
+                id="new-password" autoComplete="new-password" type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 pl-10 pr-4 text-gray-900 focus:border-brand-accent focus:outline-none transition-colors"
@@ -73,7 +73,7 @@ const UpdatePassword = () => {
 
           <button
             disabled={loading}
-            className="w-full bg-brand-accent hover:bg-orange-600 text-white font-bold py-3.5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2"
+            className="w-full bg-brand-accent hover:bg-orange-600 text-gray-900 font-bold py-3.5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2"
           >
             {loading ? <Loader2 className="animate-spin" /> : "Update Password"}
           </button>

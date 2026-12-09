@@ -70,7 +70,7 @@ const Faqs = () => {
                 className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 backdrop-blur-md"
               >
                 <button
-                  onClick={() => toggleFaq(idx)}
+                  aria-expanded={isOpen} onClick={() => toggleFaq(idx)}
                   className="w-full p-6 text-left flex items-center justify-between gap-4 hover:bg-white/5 transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-4">

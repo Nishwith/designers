@@ -77,9 +77,9 @@ const Login = () => {
         keywords="join Vishwakarmans, interior designer jobs, list design business, interior design lead generation, Vishwakarmans partner"
         title="Become a Designer | Vishwakarmans Partner Network"
       />
-      <div className="flex-1 flex items-center justify-center p-4 sm:p-6 overflow-hidden h-[calc(100vh-4rem)] md:h-[calc(100vh-5rem)]">
+      <div className="flex-1 flex items-center justify-center p-4 sm:p-6 min-h-[calc(100svh-4rem)] md:min-h-[calc(100svh-5rem)]">
         {/* White form card with inner scroll fallback */}
-        <div className="w-full max-w-md bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-gray-100 p-6 sm:p-8 space-y-3 sm:space-y-4 max-h-full overflow-y-auto animate-slide-up">
+        <div className="w-full max-w-md bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-gray-100 p-6 sm:p-8 space-y-3 sm:space-y-4 animate-slide-up">
           <div className="flex justify-center mb-2">
             <img src="/logo.png" alt="Vishwakarmans Logo" className="h-10 sm:h-12 w-auto object-contain" />
           </div>
@@ -98,7 +98,7 @@ const Login = () => {
               <GoogleSignInButton label="Sign in with Google" />
               <div className="relative flex py-1 items-center">
                 <div className="flex-grow border-t border-gray-100"></div>
-                <span className="flex-shrink mx-4 text-gray-400 text-xs font-bold uppercase tracking-wider">or continue with email</span>
+                <span className="flex-shrink mx-4 text-gray-500 text-xs font-bold uppercase tracking-wider">or continue with email</span>
                 <div className="flex-grow border-t border-gray-100"></div>
               </div>
             </div>
@@ -107,10 +107,10 @@ const Login = () => {
           {isResetMode ? (
             <form onSubmit={handleResetPassword} className="space-y-3 sm:space-y-4">
               <div className="group relative border-b border-gray-100 focus-within:border-brand-accent transition-all duration-500 py-1.5">
-                <label className="text-xs font-bold text-gray-400 tracking-widest uppercase block mb-1">Email Address</label>
+                <label htmlFor="email" className="text-xs font-bold text-gray-500 tracking-widest uppercase block mb-1">Email Address</label>
                 <div className="flex items-center">
                   <Mail className="h-5 w-5 text-gray-300 group-focus-within:text-brand-accent transition-colors duration-500 mr-3" />
-                  <input type="email" name="email" value={formData.email} onChange={handleChange}
+                  <input type="email" id="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange}
                     className="block w-full py-1.5 bg-transparent text-gray-900 placeholder-gray-300 text-base font-sans border-none outline-none focus:ring-0"
                     placeholder="name@example.com" required />
                 </div>
@@ -131,10 +131,10 @@ const Login = () => {
               <div className="space-y-3">
                 {/* Email */}
                 <div className="group relative border-b border-gray-100 focus-within:border-brand-accent transition-all duration-500 py-1.5">
-                  <label className="text-xs font-bold text-gray-400 tracking-widest uppercase block mb-1">Email Address</label>
+                  <label htmlFor="email" className="text-xs font-bold text-gray-500 tracking-widest uppercase block mb-1">Email Address</label>
                   <div className="flex items-center">
                     <Mail className="h-5 w-5 text-gray-300 group-focus-within:text-brand-accent transition-colors duration-500 mr-3" />
-                    <input type="email" name="email" value={formData.email} onChange={handleChange}
+                    <input type="email" id="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange}
                       className="block w-full py-1.5 bg-transparent text-gray-900 placeholder-gray-300 text-base font-sans border-none outline-none focus:ring-0"
                       placeholder="name@example.com" required />
                   </div>
@@ -143,17 +143,17 @@ const Login = () => {
                 {/* Password */}
                 <div className="group relative border-b border-gray-100 focus-within:border-brand-accent transition-all duration-500 py-1.5">
                   <div className="flex justify-between items-center mb-1">
-                    <label className="text-xs font-bold text-gray-400 tracking-widest uppercase">Password</label>
+                    <label htmlFor="password" className="text-xs font-bold text-gray-500 tracking-widest uppercase">Password</label>
                     <button type="button" onClick={() => setIsResetMode(true)}
-                      className="text-xs text-brand-accent hover:text-orange-400 font-bold">Forgot Password?</button>
+                      className="text-xs text-orange-700 hover:text-orange-800 font-bold">Forgot Password?</button>
                   </div>
                   <div className="flex items-center">
                     <Lock className="h-5 w-5 text-gray-300 group-focus-within:text-brand-accent transition-colors duration-500 mr-3" />
-                    <input type={showPassword ? "text" : "password"} name="password" value={formData.password} onChange={handleChange}
+                    <input type={showPassword ? "text" : "password"} id="password" name="password" autoComplete="current-password" value={formData.password} onChange={handleChange}
                       className="block w-full py-1.5 bg-transparent text-gray-900 placeholder-gray-300 text-base font-sans border-none outline-none focus:ring-0"
                       placeholder="••••••••" required />
-                    <button type="button" onClick={() => setShowPassword(!showPassword)}
-                      className="text-gray-400 hover:text-gray-900 transition-colors ml-2">
+                    <button type="button" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword(!showPassword)}
+                      className="inline-grid min-h-8 min-w-8 place-items-center text-gray-500 hover:text-gray-900 transition-colors ml-2">
                       {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                     </button>
                   </div>
@@ -176,7 +176,7 @@ const Login = () => {
               <div className="bg-brand-accent/5 border border-brand-accent/10 rounded-xl p-2.5 text-center">
                 <p className="text-xs text-gray-600">
                   Are you an interior designer or architect?{" "}
-                  <Link to="/register" className="text-brand-accent font-bold hover:underline">Join Marketplace</Link>
+                  <Link to="/register" className="text-orange-700 font-bold hover:underline">Join Marketplace</Link>
                 </p>
               </div>
             </form>

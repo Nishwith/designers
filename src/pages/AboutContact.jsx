@@ -100,7 +100,7 @@ const AboutContact = () => {
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-16 animate-in fade-in slide-in-from-bottom-4 duration-700">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              About <span className="text-brand-accent">Vishwakarmans</span>
+              About <span className="text-orange-600">Vishwakarmans</span>
             </h1>
             <p className="text-xl text-gray-500 max-w-3xl mx-auto leading-relaxed">
               We are India's premier platform connecting discerning homeowners
@@ -154,9 +154,9 @@ const AboutContact = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12 bg-white/30 border border-gray-100 rounded-3xl p-6 md:p-12 shadow-2xl">
+          <div className="grid md:grid-cols-2 gap-6 lg:gap-12 bg-white/30 border border-gray-100 rounded-3xl p-4 sm:p-6 lg:p-12 shadow-2xl">
             {/* Contact Info */}
-            <div className="space-y-8">
+            <div className="min-w-0 space-y-8 wrap-anywhere">
               <h3 className="text-2xl font-bold text-gray-900 mb-6">
                 Contact Information
               </h3>
@@ -200,13 +200,13 @@ const AboutContact = () => {
             </div>
 
             {/* Contact Form */}
-            <div className="bg-gray-50 border border-gray-200 rounded-2xl p-6 md:p-8">
+            <div className="bg-gray-50 border border-gray-200 rounded-2xl p-4 sm:p-6 md:p-8">
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-gray-500 uppercase mb-2">
+                  <label htmlFor="field-your-name" className="block text-xs font-bold text-gray-500 uppercase mb-2">
                     Your Name
                   </label>
-                  <input
+                  <input id="field-your-name"
                     type="text"
                     required
                     className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:border-brand-accent focus:outline-none transition-colors"
@@ -218,10 +218,10 @@ const AboutContact = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-gray-500 uppercase mb-2">
+                  <label htmlFor="field-email-address" className="block text-xs font-bold text-gray-500 uppercase mb-2">
                     Email Address
                   </label>
-                  <input
+                  <input id="field-email-address"
                     type="email"
                     required
                     className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:border-brand-accent focus:outline-none transition-colors"
@@ -233,10 +233,10 @@ const AboutContact = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-gray-500 uppercase mb-2">
+                  <label htmlFor="field-message" className="block text-xs font-bold text-gray-500 uppercase mb-2">
                     Message
                   </label>
-                  <textarea
+                  <textarea id="field-message"
                     rows="4"
                     required
                     className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:border-brand-accent focus:outline-none transition-colors resize-none"
@@ -250,7 +250,7 @@ const AboutContact = () => {
                 <button
                   type="submit"
                   disabled={sending}
-                  className="w-full bg-brand-accent hover:bg-orange-600 text-white font-bold py-3.5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="w-full bg-brand-accent hover:bg-orange-600 text-gray-900 font-bold py-3.5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   {sending ? (
                     <Loader2 className="animate-spin" />

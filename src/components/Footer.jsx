@@ -30,8 +30,9 @@ const Footer = () => {
               {[Instagram, Facebook, Linkedin, Youtube].map((Icon, i) => (
                 <a
                   key={i}
+                  aria-label={["Instagram", "Facebook", "LinkedIn", "YouTube"][i]}
                   href="#"
-                  className="w-10 h-10 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-500 hover:bg-brand-accent hover:text-white hover:border-brand-accent transition-all duration-300 shadow-sm"
+                  className="w-10 h-10 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-500 hover:bg-brand-accent hover:text-gray-900 hover:border-brand-accent transition-all duration-300 shadow-sm"
                 >
                   <Icon size={20} />
                 </a>
