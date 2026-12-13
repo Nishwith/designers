@@ -1787,24 +1787,12 @@ const DesignerDashboard = ({ profileOnly = false }) => {
   const handleToggleVisibility = async (newVisibility) => {
     const isPublic = newVisibility === "public";
     try {
-      if (!isPublic) {
-        const { data, error } = await supabase.rpc("designer_hide_own_profile");
-        if (error) {
-          // Fallback direct update if RPC is unavailable
-          const { error: updateError } = await supabase
-            .from("designers")
-            .update({ is_public: false })
-            .eq("id", designer.id);
-          if (updateError) throw updateError;
-        } else if (data !== true) {
-          throw new Error("Could not update profile visibility.");
-        }
-      } else {
-        const { error: updateError } = await supabase
-          .from("designers")
-          .update({ is_public: true })
-          .eq("id", designer.id);
-        if (updateError) throw updateError;
+      const { data, error } = await supabase.rpc("designer_set_profile_visibility", {
+        p_is_public: isPublic,
+      });
+      if (error) throw error;
+      if (data?.is_public !== isPublic) {
+        throw new Error("Could not update profile visibility.");
       }
       setDesigner((current) => ({ ...current, is_public: isPublic }));
       setProfileForm((current) => ({ ...current, is_public: isPublic }));
