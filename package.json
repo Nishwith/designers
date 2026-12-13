@@ -7,7 +7,8 @@
     "dev": "vite --host",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "postbuild": "node -e \"if(process.env.CF_PAGES||process.env.WORKERS_CI)require('fs').rmSync('dist/_redirects',{force:true})\""
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
