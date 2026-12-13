@@ -27,3 +27,6 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 )
 
+
+window.addEventListener('vite:preloadError', () => { window.location.reload(); });
+
